@@ -1,0 +1,23 @@
+package hooks;
+ 
+import org.openqa.selenium.chrome.ChromeDriver;
+ 
+import base.Base;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+ 
+public class ScenarioHook  extends Base{
+		@Before
+		public void setupA(){
+			driver = new ChromeDriver();
+		}
+		
+		@After
+		public void tearDown(){
+			driver.quit();
+		}
+		
+		
+	}
+	
+	

@@ -1,0 +1,13 @@
+package Automation.New_Project;
+
+import org.junit.jupiter.api.Test;
+
+public class LoginTest {
+	
+	@Test
+	void login()
+	{
+		System.out.println("LOGIN****");
+	}
+
+}

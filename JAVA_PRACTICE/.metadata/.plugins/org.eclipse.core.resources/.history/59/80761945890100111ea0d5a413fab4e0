@@ -1,0 +1,38 @@
+package stepDefinitions;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class LoginStep {
+	@Given("user is on the search screen")
+	public void user_is_on_the_search_screen() {
+	    // Write code here that turns the phrase above into concrete actions
+	    System.out.println("given");
+	}
+	@When("dropdown Filter by price is clicked")
+	public void dropdown_filter_by_price_is_clicked() {
+	    // Write code here that turns the phrase above into concrete actions
+	    System.out.println("When");
+	}
+	@When("Range {string} is selected")
+	public void range_is_selected(String string) {
+	    // Write code here that turns the phrase above into concrete actions
+	    System.out.println("When:"+string);
+	}
+	@Then("price is validated")
+	public void price_is_validated() {
+	    // Write code here that turns the phrase above into concrete actions
+	    System.out.println("Then");
+	}
+	@Then("browser is closed")
+	public void browser_is_closed() {
+	    // Write code here that turns the phrase above into concrete actions
+	    System.out.println("Then");
+	}
+
+	    
+
+	}
+
+

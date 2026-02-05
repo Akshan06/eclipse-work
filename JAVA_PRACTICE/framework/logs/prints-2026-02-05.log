@@ -1,0 +1,7 @@
+12:06:28.040 [main] DEBUG stepDefinitions.LoginStep - Checkbox got clicked
+12:06:31.095 [main] DEBUG stepDefinitions.LoginStep - Price Filter  is selected
+12:06:34.219 [main] FATAL stepDefinitions.LoginStep - Dropdown is selected₹60 - ₹70
+12:06:40.263 [main] DEBUG stepDefinitions.LoginStep - Between Started
+12:06:40.278 [main] DEBUG stepDefinitions.LoginStep - Between Ended
+12:06:44.779 [main] DEBUG stepDefinitions.LoginStep - Code has reached given method
+12:06:51.833 [main] DEBUG stepDefinitions.LoginStep - URL is Launched

@@ -1,0 +1,28 @@
+package thursday;
+class UserA
+{
+	int num1=10;
+	void hello()
+	{
+		System.out.println("hello");
+	}
+}
+
+class UserB extends UserA 
+{
+	int num2=20;
+	void hello()
+	{
+		System.out.println("bye");
+	}
+}
+public class Program_Polymorphism {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		UserA obj = new UserB();
+		obj.hello();
+
+	}
+
+}

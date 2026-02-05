@@ -1,0 +1,14 @@
+Feature:Validating price by filter functionality
+
+Scenario Outline: Validating price by filter is working correctly
+Given user is on the home screen
+When user is on the home screen
+And user is on the home screen
+Then user is validated 
+And browser is closed 
+
+Examples:
+|range      |
+|"Below ₹60"|
+|"₹60-₹70   |
+|"Above ₹70 |

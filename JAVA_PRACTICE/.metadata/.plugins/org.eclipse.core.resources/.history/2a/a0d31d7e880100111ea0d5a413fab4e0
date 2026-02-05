@@ -1,0 +1,11 @@
+package stepDefinitions;
+
+import io.cucumber.java.en.Given;
+
+public class LoginStep {
+	@Given("user is on the home screen")
+	public void user_is_on_the_home_screen() {
+	    System.out.println("given");
+	}
+
+}

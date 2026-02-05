@@ -1,0 +1,91 @@
+package stepDefinitions;
+import java.util.List;
+import java.util.OptionalInt;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+import org.testng.Assert;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;     
+
+public class LoginStep {
+	WebDriver driver;
+	Select select;
+	String rangeValue;
+	@Given("user is on the search screen")
+	public void user_is_on_the_search_screen() throws InterruptedException{
+		 driver = new ChromeDriver();
+		 driver.get("https://www.engineerdiaries.com/framework");
+		 driver.manage().window().maximize();
+		 Thread.sleep(7000);
+		 driver.findElement(By.xpath("//input[@type='checkbox']")).click();
+	    //System.out.println("given");
+	}
+	@When("dropdown Filter by price is clicked")
+	public void dropdown_filter_by_price_is_clicked() throws InterruptedException{
+		select= new Select(driver.findElement(By.xpath("(//select)[1]")));
+		Thread.sleep(3000);
+	    //System.out.println("When");
+	}
+	@When("Range {string} is selected")    
+	public void range_is_selected(String range) throws InterruptedException{
+	    rangeValue=range;
+	    select.selectByVisibleText(rangeValue);
+	    Thread.sleep(3000);
+	    //System.out.println("When:"+range);
+	}
+	@Then("price is validated")
+	public void price_is_validated() throws InterruptedException{
+	    OptionalInt result = OptionalInt.empty();
+	    List<WebElement>priceList=driver.findElements(By.xpath("//p[contains(text(),'₹')]"));
+	    if(rangeValue.contains("Below"))
+	    {
+	    	rangeValue=rangeValue.replaceAll("[^0-9]", "");
+	    	result=priceList.stream().limit(3)
+	    			.map(s->s.getText())
+	    			.map(s->s.replaceAll("[^0-9]", ""))
+	    			.mapToInt(Integer::parseInt)
+	    			.filter(s->s>Integer.parseInt(rangeValue)).findAny();
+	    	System.out.println("Below Ended");
+	    }
+	    else if(rangeValue.contains("-")) {
+	    	System.out.println("BETWEEN STARTED");
+	    	rangeValue=rangeValue.replaceAll("[^0-9]", "");
+	    	String minValue=rangeValue.split("-")[0];
+	    	String maxValue=rangeValue.split("-")[1];
+	    	result=priceList.stream().map(s->s.getText())
+	    			.map(s->s.replaceAll("[^0-9]", ""))
+	    			.mapToInt(Integer::parseInt)
+	    			.filter(s->s>Integer.parseInt(maxValue)||s<Integer.parseInt(minValue)).findAny();
+	    			System.out.println("BETWEEN ENDED");	
+	    }
+	    else if(rangeValue.contains("Above")) {
+	    	rangeValue=rangeValue.replaceAll("[^0-9]", "");
+	    	System.out.println("Above Reached");
+	    	result=priceList.stream()
+	    			.map(s->s.getText())
+	    			.map(s->s.replaceAll("[^0-9]", ""))
+	    			.mapToInt(Integer::parseInt)
+	    			.filter(s->s>Integer.parseInt(rangeValue)).findAny();
+	    	System.out.println("Above Ended");
+	    	
+	    }
+	    
+	    if(result.isPresent())
+	    	Assert.assertTrue(false);
+	    
+	    
+	}
+	@Then("browser is closed")
+	public void browser_is_closed() throws InterruptedException{
+		Thread.sleep(3000);
+		driver.quit();
+	    //System.out.println("Then");
+	}    
+	}
+
+

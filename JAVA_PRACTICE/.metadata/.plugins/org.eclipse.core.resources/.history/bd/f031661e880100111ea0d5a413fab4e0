@@ -1,0 +1,5 @@
+@login
+Feature: Testing login functionality
+
+Scenario:	Testing positive test case
+Given user is on the home screen

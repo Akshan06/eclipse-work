@@ -1,0 +1,13 @@
+package Automation.New_Project;
+
+
+
+public class LoginTest {
+	
+	@Test
+	void login()
+	{
+		System.out.println("LOGIN****");
+	}
+
+}

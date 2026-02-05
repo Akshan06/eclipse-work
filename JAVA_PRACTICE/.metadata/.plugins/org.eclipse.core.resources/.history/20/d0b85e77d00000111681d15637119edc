@@ -1,0 +1,11 @@
+package hooks;
+import io.cucumber.java.*;
+public class HookStep {
+	@Before
+	public void setUpA()
+	{
+		System.out.println("i will run first");
+
+	
+	}
+}

@@ -1,0 +1,26 @@
+package friday;
+
+import java.time.Duration;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Impli_Expli {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		ChromeDriver driver = new ChromeDriver();
+		driver.get("https://www.engineerdiaries.com/selenium");
+		Thread.sleep(5000);
+		driver.manage().window().maximize();	
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.findElement(By.id("input_text222")).clear();
+		WebElement inputBox=driver.findElement(By.id("input_text"));
+		inputBox.clear();
+		inputBox.sendKeys("hello all");
+
+	}
+
+}

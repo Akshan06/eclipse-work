@@ -1,0 +1,13 @@
+package pageObjects;
+import base.Base;
+import org.openqa.selenium.*;
+
+public class PriceFilterPage {
+	public PriceFilterPage(WebDriver driver) {
+		this.driver=driver;
+	}
+	By checkBox=By.xpath("//input[@type='checkbox']");
+	By priceSelect=By.xpath("(//select)[1]");
+	By checkBox=By.xpath("//p[contains(text(),'₹')]");
+	
+}

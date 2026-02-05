@@ -1,0 +1,4 @@
+@outline
+Feature: Outline example
+
+	Scenario Outline:
