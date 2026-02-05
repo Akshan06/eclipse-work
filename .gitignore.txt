@@ -1,1 +1,2 @@
 JAVA_PRACTICE/framework/test-output/
+test-output/
